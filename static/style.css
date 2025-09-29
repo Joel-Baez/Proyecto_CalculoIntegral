@@ -1,0 +1,96 @@
+/* static/style.css */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+    margin: 0;
+    color: #222;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 24px auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+}
+
+header h1 { margin: 0; color: #3528c6; }
+header p { margin: 6px 0 14px 0; color: #555; }
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    margin: 14px 0;
+}
+.input-area input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+}
+.input-area button {
+    padding: 12px 18px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.resultado {
+    margin-top: 10px;
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: 8px;
+    border-left: 6px solid #2196f3;
+    min-height: 90px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid #eef2ff;
+}
+.card h3 {
+    margin: 0 0 10px 0;
+    color: #2d2db3;
+}
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.example-btn {
+    text-align: left;
+    padding: 8px 10px;
+    background: linear-gradient(90deg,#ffe6f0,#ffd1e8);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.example-btn:hover { transform: translateY(-2px); }
+
+.result-block h2 { margin-top: 10px; color: #333; }
+.steps li { margin: 8px 0; }
+.method { font-weight: 700; color: #0B8; }
+.final {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #f0e68c;
+    background: #fffef0;
+}
+.loading { font-style: italic; color: #666; }
+.error { color: red; font-weight: bold; }
+footer { margin-top: 18px; color: #666; text-align: center; }

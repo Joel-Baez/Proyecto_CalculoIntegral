@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Calculadora de Integrales - Proyecto</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧮 Calculadora de Integrales (offline)</h1>
+            <p>Joel Báez — Proyecto: Integración con pasos detallados</p>
+        </header>
+
+        <section class="input-area">
+            <input id="integralInput" type="text" placeholder="Ej: (5*x+7)/((x-1)*(x+2))" />
+            <button onclick="resolverIntegral()">Resolver</button>
+        </section>
+
+        <section id="resultado" class="resultado"></section>
+
+        <h2>📚 Menú de integrales por método (100 ejemplos)</h2>
+        <div class="grid">
+            {% for metodo, lista in ejemplos.items() %}
+            <div class="card">
+                <h3>{{ metodo }}</h3>
+                <div class="buttons">
+                    {% for expr in lista %}
+                        <button class="example-btn" onclick="usarEjemplo('{{ expr }}')">∫ {{ expr }} dx</button>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <footer>
+            <p>Ejecuta localmente: python app.py · Asegúrate de usar expresiones con ** y sqrt()</p>
+        </footer>
+    </div>
+
+<script>
+async function resolverIntegral() {
+    const expr = document.getElementById('integralInput').value.trim();
+    if (!expr) { alert('Escribe o selecciona una integral'); return; }
+
+    document.getElementById('resultado').innerHTML = '<p class="loading">Resolviendo...</p>';
+
+    const res = await fetch('/resolver', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({expr})
+    });
+    const data = await res.json();
+
+    if (data.error) {
+        document.getElementById('resultado').innerHTML = `<p class="error">${data.error}</p>`;
+        return;
+    }
+
+    let html = `<div class="result-block">`;
+    html += `<h2>Método detectado</h2><p class="method">${data.metodo}</p>`;
+    html += `<h2>Integral</h2><p class="integral">\\( \\displaystyle ${data.expr_latex} \\)</p>`;
+    html += `<h2>Pasos explicativos</h2><ol class="steps">`;
+    data.pasos.forEach(p => {
+        html += `<li>${p}</li>`;
+    });
+    html += `</ol>`;
+    html += `<h2>Resultado</h2><p class="final">\\( ${data.resultado_latex} \\)</p>`;
+    html += `</div>`;
+
+    document.getElementById('resultado').innerHTML = html;
+    if (window.MathJax) MathJax.typesetPromise();
+}
+
+function usarEjemplo(expr) {
+    document.getElementById('integralInput').value = expr;
+    resolverIntegral();
+}
+</script>
+</body>
+</html>
